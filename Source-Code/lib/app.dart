@@ -5,6 +5,7 @@ import 'screens/bookmarks_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/dish_detail_screen.dart';
 import 'screens/explore_screen.dart';
+import 'screens/history_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/signup_screen.dart';
@@ -28,6 +29,7 @@ class _RegionalDishExplorerAppState extends State<RegionalDishExplorerApp> {
   String _userName = 'Food explorer';
   String _userEmail = '';
   final Set<String> _bookmarkedDishIds = {};
+  final List<FoodDish> _recentDishes = [];
 
   List<FoodDish> get _bookmarkedDishes => FoodCatalog.allDishes
       .where((dish) => _bookmarkedDishIds.contains(dish.id))
@@ -62,6 +64,13 @@ class _RegionalDishExplorerAppState extends State<RegionalDishExplorerApp> {
   }
 
   void _openDish(FoodDish dish) {
+    setState(() {
+      _recentDishes.removeWhere((recentDish) => recentDish.id == dish.id);
+      _recentDishes.insert(0, dish);
+      if (_recentDishes.length > 20) {
+        _recentDishes.removeLast();
+      }
+    });
     _navigatorKey.currentState!
         .push(
           MaterialPageRoute<void>(
@@ -77,6 +86,10 @@ class _RegionalDishExplorerAppState extends State<RegionalDishExplorerApp> {
             setState(() {});
           }
         });
+  }
+
+  void _clearHistory() {
+    setState(_recentDishes.clear);
   }
 
   @override
@@ -99,10 +112,19 @@ class _RegionalDishExplorerAppState extends State<RegionalDishExplorerApp> {
         onDishTap: _openDish,
         onBookmarkTap: _toggleBookmark,
       ),
+      HistoryScreen(
+        recentDishes: _recentDishes,
+        bookmarkedDishIds: _bookmarkedDishIds,
+        onDishTap: _openDish,
+        onBookmarkTap: _toggleBookmark,
+        onClearHistory: _clearHistory,
+        onExplore: () => setState(() => _selectedIndex = 1),
+      ),
       ProfileScreen(
         name: _userName,
         email: _userEmail,
         bookmarkCount: _bookmarkedDishIds.length,
+        historyCount: _recentDishes.length,
         onSignOut: () => setState(() {
           _hasSignedIn = false;
           _selectedIndex = 0;
@@ -142,6 +164,11 @@ class _RegionalDishExplorerAppState extends State<RegionalDishExplorerApp> {
                     icon: Icon(Icons.bookmark_border),
                     selectedIcon: Icon(Icons.bookmark),
                     label: 'Bookmarks',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.history_outlined),
+                    selectedIcon: Icon(Icons.history),
+                    label: 'History',
                   ),
                   NavigationDestination(
                     icon: Icon(Icons.person_outline),

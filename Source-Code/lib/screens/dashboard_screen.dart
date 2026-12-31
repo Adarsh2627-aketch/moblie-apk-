@@ -25,6 +25,7 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   final _searchController = TextEditingController();
   String _searchQuery = '';
+  DishCategory? _selectedCategory;
 
   @override
   void dispose() {
@@ -37,15 +38,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final query = _searchQuery.toLowerCase();
-    final dishes = query.isEmpty
-        ? FoodCatalog.popularDishes
-        : FoodCatalog.allDishes.where((dish) {
-            return dish.name.toLowerCase().contains(query) ||
-                dish.country.toLowerCase().contains(query) ||
-                dish.region.toLowerCase().contains(query) ||
-                dish.city.toLowerCase().contains(query) ||
-                dish.description.toLowerCase().contains(query);
-          }).toList();
+    final sourceDishes =
+        query.isEmpty && _selectedCategory == null
+            ? FoodCatalog.popularDishes
+            : FoodCatalog.allDishes;
+    final dishes = sourceDishes.where((dish) {
+      final matchesCategory =
+          _selectedCategory == null || dish.category == _selectedCategory;
+      final matchesQuery = query.isEmpty ||
+          dish.name.toLowerCase().contains(query) ||
+          dish.country.toLowerCase().contains(query) ||
+          dish.region.toLowerCase().contains(query) ||
+          dish.city.toLowerCase().contains(query) ||
+          dish.description.toLowerCase().contains(query);
+      return matchesCategory && matchesQuery;
+    }).toList();
 
     return SafeArea(
       child: ListView(
@@ -88,7 +95,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             onChanged: (value) => setState(() => _searchQuery = value.trim()),
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
-              hintText: 'Search dishes, countries, cities...',
+              hintText: 'Search dishes, countries, states, cities...',
               prefixIcon: const Icon(Icons.search),
               suffixIcon: _searchQuery.isEmpty
                   ? null
@@ -131,11 +138,47 @@ class _DashboardScreenState extends State<DashboardScreen> {
             const SizedBox(height: 26),
           ] else
             const SizedBox(height: 24),
+          Text(
+            'Meal categories',
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            height: 42,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: [
+                ChoiceChip(
+                  label: const Text('All'),
+                  selected: _selectedCategory == null,
+                  onSelected: (_) => setState(() => _selectedCategory = null),
+                  showCheckmark: false,
+                ),
+                for (final category in DishCategory.values) ...[
+                  const SizedBox(width: 8),
+                  ChoiceChip(
+                    label: Text(category.label),
+                    selected: _selectedCategory == category,
+                    onSelected: (_) =>
+                        setState(() => _selectedCategory = category),
+                    showCheckmark: false,
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
           Row(
             children: [
               Expanded(
                 child: Text(
-                  _searchQuery.isEmpty ? 'Popular dishes' : 'Search results',
+                  _searchQuery.isNotEmpty
+                      ? 'Search results'
+                      : _selectedCategory == null
+                          ? 'Popular dishes'
+                          : '${_selectedCategory!.label} dishes',
                   style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),

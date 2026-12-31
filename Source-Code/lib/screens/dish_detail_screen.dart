@@ -95,6 +95,11 @@ class _DishDetailScreenState extends State<DishDetailScreen> {
                     ),
                   ],
                 ),
+                const SizedBox(height: 12),
+                Chip(
+                  avatar: const Icon(Icons.restaurant, size: 16),
+                  label: Text(widget.dish.category.label),
+                ),
                 const SizedBox(height: 24),
                 Text(
                   'About this dish',
@@ -105,6 +110,37 @@ class _DishDetailScreenState extends State<DishDetailScreen> {
                 const SizedBox(height: 8),
                 Text(
                   widget.dish.description,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    height: 1.55,
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                Text(
+                  'Key ingredients',
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: [
+                    for (final ingredient in widget.dish.ingredients)
+                      Chip(label: Text(ingredient)),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  'Food culture',
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  widget.dish.culturalNote,
                   style: theme.textTheme.bodyLarge?.copyWith(
                     height: 1.55,
                     color: colors.onSurfaceVariant,

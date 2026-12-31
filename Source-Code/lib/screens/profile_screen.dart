@@ -6,12 +6,14 @@ class ProfileScreen extends StatelessWidget {
     required this.name,
     required this.email,
     required this.bookmarkCount,
+    required this.historyCount,
     required this.onSignOut,
   });
 
   final String name;
   final String email;
   final int bookmarkCount;
+  final int historyCount;
   final VoidCallback onSignOut;
 
   @override
@@ -78,6 +80,20 @@ class ProfileScreen extends StatelessWidget {
               title: const Text('Saved dishes'),
               trailing: Text(
                 '$bookmarkCount',
+                style: textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            color: colors.surface,
+            child: ListTile(
+              leading: Icon(Icons.history, color: colors.primary),
+              title: const Text('Recently viewed dishes'),
+              trailing: Text(
+                '$historyCount',
                 style: textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),

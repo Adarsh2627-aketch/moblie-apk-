@@ -83,11 +83,15 @@ void main() {
     await _signIn(tester);
     expect(find.text('Find your next\nfavorite flavor.'), findsOneWidget);
     expect(find.text('Popular dishes'), findsOneWidget);
-    expect(find.text('Search dishes, countries, cities...'), findsOneWidget);
+    expect(
+      find.text('Search dishes, countries, states, cities...'),
+      findsOneWidget,
+    );
     expect(find.text('Masala dosa'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Explore'), findsOneWidget);
     expect(find.text('Bookmarks'), findsOneWidget);
+    expect(find.text('History'), findsOneWidget);
     expect(find.text('Profile'), findsOneWidget);
   });
 
@@ -102,6 +106,18 @@ void main() {
 
     expect(find.text('Misal pav'), findsOneWidget);
     expect(find.text('Masala dosa'), findsNothing);
+  });
+
+  testWidgets('Meal categories filter the dish cards', (tester) async {
+    await tester.pumpWidget(const RegionalDishExplorerApp());
+    await _signIn(tester);
+    await tester.ensureVisible(find.text('Breakfast'));
+    await tester.tap(find.text('Breakfast'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Breakfast dishes'), findsOneWidget);
+    expect(find.text('Masala dosa'), findsOneWidget);
+    expect(find.text('Hyderabadi biryani'), findsNothing);
   });
 
   testWidgets('Explore search matches destinations and dishes', (tester) async {
@@ -157,6 +173,18 @@ void main() {
     expect(find.text('Dish details'), findsOneWidget);
     expect(find.text('Visakhapatnam, Andhra Pradesh, India'), findsOneWidget);
     expect(find.text('About this dish'), findsOneWidget);
+    expect(find.text('Key ingredients'), findsOneWidget);
+    expect(find.text('Food culture'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('History'));
+    await tester.pumpAndSettle();
+    expect(find.text('Recently viewed'), findsOneWidget);
+    expect(find.text('Pulihora'), findsOneWidget);
+    await tester.tap(find.text('Clear'));
+    await tester.pumpAndSettle();
+    expect(find.text('No recent dishes'), findsOneWidget);
   });
 
   testWidgets('Bottom navigation opens each destination', (tester) async {
@@ -169,6 +197,10 @@ void main() {
     await tester.tap(find.text('Bookmarks'));
     await tester.pumpAndSettle();
     expect(find.text('No bookmarks yet'), findsOneWidget);
+
+    await tester.tap(find.text('History'));
+    await tester.pumpAndSettle();
+    expect(find.text('No recent dishes'), findsOneWidget);
 
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();

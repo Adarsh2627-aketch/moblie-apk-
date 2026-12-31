@@ -22,6 +22,7 @@ class ExploreScreen extends StatefulWidget {
 
 class _ExploreScreenState extends State<ExploreScreen> {
   String _query = '';
+  DishCategory? _selectedCategory;
 
   @override
   Widget build(BuildContext context) {
@@ -42,14 +43,20 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 ),
           );
     }).toList();
-    final matchingDishes = query.isEmpty
-        ? <FoodDish>[]
-        : FoodCatalog.allDishes.where((dish) {
-            return dish.name.toLowerCase().contains(query) ||
-                dish.country.toLowerCase().contains(query) ||
-                dish.region.toLowerCase().contains(query) ||
-                dish.city.toLowerCase().contains(query);
-          }).toList();
+    final matchingDishes =
+        query.isEmpty && _selectedCategory == null
+            ? <FoodDish>[]
+            : FoodCatalog.allDishes.where((dish) {
+                final matchesCategory =
+                    _selectedCategory == null ||
+                    dish.category == _selectedCategory;
+                final matchesQuery = query.isEmpty ||
+                    dish.name.toLowerCase().contains(query) ||
+                    dish.country.toLowerCase().contains(query) ||
+                    dish.region.toLowerCase().contains(query) ||
+                    dish.city.toLowerCase().contains(query);
+                return matchesCategory && matchesQuery;
+              }).toList();
 
     return SafeArea(
       child: ListView(
@@ -90,6 +97,34 @@ class _ExploreScreenState extends State<ExploreScreen> {
             ),
           ),
           const SizedBox(height: 24),
+          Text(
+            'Browse by meal',
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              ChoiceChip(
+                label: const Text('All'),
+                selected: _selectedCategory == null,
+                onSelected: (_) => setState(() => _selectedCategory = null),
+                showCheckmark: false,
+              ),
+              for (final category in DishCategory.values)
+                ChoiceChip(
+                  label: Text(category.label),
+                  selected: _selectedCategory == category,
+                  onSelected: (_) =>
+                      setState(() => _selectedCategory = category),
+                  showCheckmark: false,
+                ),
+            ],
+          ),
+          const SizedBox(height: 20),
           Text(
             _query.isEmpty ? 'Countries' : 'Matching destinations',
             style: theme.textTheme.titleLarge?.copyWith(
@@ -433,6 +468,39 @@ class _CityListScreen extends StatelessWidget {
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: colors.onSurfaceVariant,
                 ),
+          ),
+          const SizedBox(height: 16),
+          Card(
+            color: colors.primaryContainer,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.auto_stories, color: colors.primary),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Food traditions',
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w800,
+                              color: colors.onPrimaryContainer,
+                            ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    region.culturalNote,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: colors.onPrimaryContainer,
+                          height: 1.4,
+                        ),
+                  ),
+                ],
+              ),
+            ),
           ),
           const SizedBox(height: 16),
           for (final city in region.cities)

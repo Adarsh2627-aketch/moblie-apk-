@@ -9,6 +9,116 @@ const _foodPhotos = [
   'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=85',
 ];
 
+const _dessertNames = {
+  'Bebinca',
+  'Khaja',
+  'Thekua',
+  'Mysore Pak',
+  'Chhena poda',
+  'Jigarthanda',
+  'Bal mithai',
+};
+
+const _snackNames = {
+  'Dhokla',
+  'Bafauri',
+  'Dhuska',
+  'Thekua',
+  'Vada pav',
+  'Misal pav',
+  'Singju',
+  'Momos',
+  'Kathi roll',
+  'Supplì',
+  'Arancini',
+  'Takoyaki',
+  'Tlayuda',
+  'Tacos al pastor',
+  'Sarva pindi',
+  'Chhena poda',
+};
+
+const _breakfastNames = {
+  'Pesarattu',
+  'Chila',
+  'Bajra khichdi',
+  'Siddu',
+  'Poha jalebi',
+  'Masala dosa',
+  'Appam and stew',
+  'Idli sambar',
+  'Chole bhature',
+  'Amritsari kulcha',
+};
+
+const _signatureIngredients = <String, List<String>>{
+  'Hyderabadi biryani': [
+    'Basmati rice',
+    'Meat or vegetables',
+    'Yogurt',
+    'Saffron',
+    'Whole spices',
+  ],
+  'Masala dosa': ['Rice', 'Urad dal', 'Potato', 'Mustard seeds', 'Chutney'],
+  'Vada pav': ['Potato', 'Gram flour', 'Pav bread', 'Garlic chutney', 'Chili'],
+  'Momos': ['Flour wrappers', 'Vegetable or meat filling', 'Ginger', 'Garlic'],
+  'Edomae sushi': ['Seasoned rice', 'Fresh seafood', 'Rice vinegar', 'Nori'],
+  'Tacos al pastor': ['Pork', 'Achiote chili', 'Pineapple', 'Corn tortillas'],
+  'Bebinca': ['Eggs', 'Coconut milk', 'Sugar', 'Ghee'],
+  'Jigarthanda': ['Milk', 'Almond gum', 'Sarsaparilla syrup', 'Ice cream'],
+  'Bal mithai': ['Khoya', 'Sugar', 'Poppy seeds'],
+  'Carbonara': ['Pasta', 'Eggs', 'Pecorino cheese', 'Black pepper'],
+  'Supplì': ['Rice', 'Tomato', 'Mozzarella', 'Breadcrumbs'],
+  'Arancini': ['Rice', 'Mozzarella', 'Breadcrumbs', 'Regional filling'],
+  'Pasta alla Norma': ['Pasta', 'Tomato', 'Aubergine', 'Basil', 'Ricotta'],
+  'Monjayaki': ['Cabbage', 'Flour', 'Dashi', 'Savory toppings'],
+  'Takoyaki': ['Octopus', 'Wheat batter', 'Dashi', 'Green onion'],
+  'Okonomiyaki': ['Cabbage', 'Flour', 'Egg', 'Savory toppings'],
+  'Tlayuda': ['Corn tortilla', 'Beans', 'Cheese', 'Vegetables'],
+  'Mole negro': ['Chilies', 'Spices', 'Nuts or seeds', 'Chocolate'],
+  'Birria': ['Meat', 'Dried chilies', 'Tomato', 'Spices'],
+  'Dhokla': ['Gram flour', 'Fermented batter', 'Mustard seeds', 'Curry leaves'],
+};
+
+const _indiaCulture = <String, String>{
+  'Andhra Pradesh': 'Rice, tamarind, and generous chili heat are hallmarks of Andhra cooking.',
+  'Arunachal Pradesh': 'Many communities draw on Himalayan ingredients, local greens, bamboo shoots, and warming broths.',
+  'Assam': 'Rice, freshwater fish, herbs, and gently sour tenga preparations shape Assamese meals.',
+  'Bihar': 'Sattu, wheat, and smoky chokha reflect a hearty food culture rooted in local grains.',
+  'Chhattisgarh': 'Rice and forest produce are central, with many traditional foods steamed or simply seasoned.',
+  'Goa': 'Coastal seafood, coconut, kokum, and vinegar reflect a distinctive Konkan and Portuguese-influenced food history.',
+  'Gujarat': 'Vegetarian thalis balance sweet, sour, and savory flavors with seasonal vegetables and grains.',
+  'Haryana': 'Wheat, millet, dairy, and filling farm-style meals are common in Haryanvi food traditions.',
+  'Himachal Pradesh': 'Mountain cooking favors local grains, lentils, yogurt, and nourishing dishes suited to cool weather.',
+  'Jharkhand': 'Rice, forest greens, and locally gathered ingredients feature in many community food traditions.',
+  'Karnataka': 'Deccan, coastal, and Malnad influences meet in a cuisine of rice, ragi, lentils, and bold spice blends.',
+  'Kerala': 'Coconut, rice, seafood, and aromatic spices anchor Kerala’s coastal cooking and festive sadya meals.',
+  'Madhya Pradesh': 'Central Indian food blends grain-based home cooking with distinctive street-food traditions.',
+  'Maharashtra': 'Coastal seafood, plateau grains, and lively urban snacks give Maharashtra a varied food identity.',
+  'Manipur': 'Rice, seasonal greens, herbs, and fermented fish such as ngari bring depth to Manipuri dishes.',
+  'Meghalaya': 'Khasi, Garo, and Jaintia traditions include rice, smoked meats, sesame, and local greens.',
+  'Mizoram': 'Rice, boiled vegetables, bamboo shoots, and fresh herbs keep many Mizo meals simple and aromatic.',
+  'Nagaland': 'Smoked meats, fermented foods, bamboo shoots, and Naga chilies are central to many local cuisines.',
+  'Odisha': 'Rice, lentils, coastal ingredients, and temple food traditions shape Odisha’s regional table.',
+  'Punjab': 'Wheat breads, dairy, tandoor cooking, and mustard greens are celebrated across Punjabi food culture.',
+  'Rajasthan': 'Arid landscapes inspired preserved beans, grains, and spice-rich dishes that travel and store well.',
+  'Sikkim': 'Lepcha, Bhutia, and Nepali influences meet in Himalayan staples such as dumplings and fermented greens.',
+  'Tamil Nadu': 'Rice, lentils, tamarind, and temple-linked food traditions feature in everyday Tamil cooking.',
+  'Telangana': 'Deccan ingredients and bold chili flavors meet the rice dishes and historic cuisine of Hyderabad.',
+  'Tripura': 'Rice, herbs, bamboo shoots, and fermented fish flavors are part of Tripuri food heritage.',
+  'Uttar Pradesh': 'Awadhi slow cooking, kebabs, breads, and regional sweets are prominent in Uttar Pradesh.',
+  'Uttarakhand': 'Mountain grains, leafy greens, lentils, and seasonal produce shape Uttarakhandi home cooking.',
+  'West Bengal': 'Rice, freshwater fish, mustard, and a celebrated sweets tradition define much of Bengali cuisine.',
+  'Andaman and Nicobar Islands': 'Island cooking centers on fresh seafood, coconut, and ingredients from coastal communities.',
+  'Chandigarh': 'Punjabi and Haryanvi home cooking blends with a diverse modern city food scene.',
+  'Dadra and Nagar Haveli and Daman and Diu': 'Coastal, Gujarati, and Adivasi traditions come together across this union territory.',
+  'Delhi': 'Mughlai, Punjabi, and regional street-food traditions meet in Delhi’s layered food culture.',
+  'Jammu and Kashmir': 'Wazwan, fragrant rice, warming spices, and seasonal produce are important in Kashmiri food traditions.',
+  'Ladakh': 'High-altitude cooking uses barley, apricots, preserved foods, and warming soups.',
+  'Lakshadweep': 'Coconut, tuna, and Malabar-linked coastal flavors are common across the islands.',
+  'Puducherry': 'Tamil coastal traditions blend with a distinctive French-influenced culinary history.',
+};
+
 class FoodCatalog {
   FoodCatalog._();
 
@@ -47,7 +157,7 @@ class FoodCatalog {
           emoji: '🇮🇹',
           description: 'Regional pastas, breads, and desserts',
           regions: [
-            _internationalRegion('Lazio', '🍝', [
+            _internationalRegion('Italy', 'Lazio', '🍝', [
               _internationalCity(
                 'Italy',
                 'Lazio',
@@ -65,7 +175,7 @@ class FoodCatalog {
                 '🍘',
               ),
             ]),
-            _internationalRegion('Sicily', '🍋', [
+            _internationalRegion('Italy', 'Sicily', '🍋', [
               _internationalCity(
                 'Italy',
                 'Sicily',
@@ -90,7 +200,7 @@ class FoodCatalog {
           emoji: '🇯🇵',
           description: 'Seasonal ingredients and regional comfort food',
           regions: [
-            _internationalRegion('Tokyo', '🍣', [
+            _internationalRegion('Japan', 'Tokyo', '🍣', [
               _internationalCity(
                 'Japan',
                 'Tokyo',
@@ -108,7 +218,7 @@ class FoodCatalog {
                 '🥘',
               ),
             ]),
-            _internationalRegion('Osaka', '🍜', [
+            _internationalRegion('Japan', 'Osaka', '🍜', [
               _internationalCity(
                 'Japan',
                 'Osaka',
@@ -133,7 +243,7 @@ class FoodCatalog {
           emoji: '🇲🇽',
           description: 'Bold chilies, corn traditions, and vibrant street food',
           regions: [
-            _internationalRegion('Oaxaca', '🌶️', [
+            _internationalRegion('Mexico', 'Oaxaca', '🌶️', [
               _internationalCity(
                 'Mexico',
                 'Oaxaca',
@@ -151,7 +261,7 @@ class FoodCatalog {
                 '🍲',
               ),
             ]),
-            _internationalRegion('Jalisco', '🌮', [
+            _internationalRegion('Mexico', 'Jalisco', '🌮', [
               _internationalCity(
                 'Mexico',
                 'Jalisco',
@@ -264,15 +374,22 @@ FoodRegion _indianRegion(
     emoji: emoji,
     isUnionTerritory: isUnionTerritory,
     cities: cities,
+    culturalNote: _foodCulture('India', name, dishOne),
   );
 }
 
 FoodRegion _internationalRegion(
+  String country,
   String name,
   String emoji,
   List<FoodCity> cities,
 ) =>
-    FoodRegion(name: name, emoji: emoji, cities: cities);
+    FoodRegion(
+      name: name,
+      emoji: emoji,
+      cities: cities,
+      culturalNote: _foodCulture(country, name, cities.first.dishes.first.name),
+    );
 
 FoodCity _internationalCity(
   String country,
@@ -301,6 +418,7 @@ FoodCity _cityWithDish(
   final photoIndex =
       dish.codeUnits.fold<int>(0, (total, unit) => total + unit) %
           _foodPhotos.length;
+  final category = _categoryFor(dish);
   return FoodCity(
     name: city,
     dishes: [
@@ -313,9 +431,110 @@ FoodCity _cityWithDish(
         description: description,
         imageUrl: _foodPhotos[photoIndex],
         emoji: emoji,
+        category: category,
+        ingredients: _ingredientsFor(dish, description, category),
+        culturalNote: _foodCulture(country, region, dish),
       ),
     ],
   );
+}
+
+DishCategory _categoryFor(String dish) {
+  if (_dessertNames.contains(dish)) {
+    return DishCategory.desserts;
+  }
+  if (_snackNames.contains(dish)) {
+    return DishCategory.snacks;
+  }
+  if (_breakfastNames.contains(dish)) {
+    return DishCategory.breakfast;
+  }
+  return DishCategory.lunch;
+}
+
+List<String> _ingredientsFor(
+  String dish,
+  String description,
+  DishCategory category,
+) {
+  final curatedIngredients = _signatureIngredients[dish];
+  if (curatedIngredients != null) {
+    return curatedIngredients;
+  }
+
+  const ingredientTerms = [
+    'rice flour',
+    'mustard greens',
+    'fermented soybean',
+    'gram flour',
+    'coconut milk',
+    'black sesame',
+    'chickpeas',
+    'lentils',
+    'peanuts',
+    'bamboo shoots',
+    'curry leaves',
+    'rice',
+    'wheat',
+    'millet',
+    'potato',
+    'coconut',
+    'fish',
+    'tamarind',
+    'yogurt',
+    'corn',
+    'beans',
+    'sesame',
+    'chili',
+    'vegetables',
+    'noodles',
+    'cheese',
+    'basil',
+    'tomato',
+    'aubergine',
+    'meat',
+    'pork',
+    'herbs',
+    'jaggery',
+    'eggs',
+    'milk',
+    'seafood',
+    'sattu',
+    'saffron',
+    'garlic',
+    'onion',
+    'ginger',
+    'spices',
+  ];
+  final lowerDescription = description.toLowerCase();
+  final ingredients = ingredientTerms
+      .where((ingredient) => lowerDescription.contains(ingredient))
+      .map((ingredient) => ingredient[0].toUpperCase() + ingredient.substring(1))
+      .toList();
+  if (ingredients.isNotEmpty) {
+    return ingredients;
+  }
+  return switch (category) {
+    DishCategory.breakfast => ['Grains', 'Local produce', 'Regional spices'],
+    DishCategory.lunch => ['Seasonal ingredients', 'Regional spices'],
+    DishCategory.snacks => ['Grains or legumes', 'Local spices'],
+    DishCategory.desserts => ['Regional sweetener', 'Dairy or grain base'],
+  };
+}
+
+String _foodCulture(String country, String region, String dish) {
+  if (country == 'India') {
+    final regionNote = _indiaCulture[region] ??
+        'Local ingredients and family recipes shape the food traditions of $region.';
+    return '$regionNote $dish is one example of flavors shared across the region.';
+  }
+  if (country == 'Italy') {
+    return 'The cooking of $region celebrates local ingredients, seasonal markets, and recipes passed from one generation to the next. $dish is a well-known expression of that regional table.';
+  }
+  if (country == 'Japan') {
+    return '$region food culture values seasonality, careful preparation, and balance. $dish reflects a local style enjoyed in everyday meals and neighborhood food traditions.';
+  }
+  return 'The food traditions of $region bring together local corn, chilies, and family techniques. $dish is one example of the region’s vibrant shared food culture.';
 }
 
 String _slug(String value) => value
