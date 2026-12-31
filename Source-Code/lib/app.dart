@@ -21,7 +21,7 @@ class _RegionalDishExplorerAppState extends State<RegionalDishExplorerApp> {
   @override
   Widget build(BuildContext context) {
     final destinations = <Widget>[
-      DashboardScreen(onCalculate: () => setState(() => _selectedIndex = 1)),
+      const DashboardScreen(),
       const CalculatorScreen(),
       const HistoryScreen(),
       const GuideScreen(),
