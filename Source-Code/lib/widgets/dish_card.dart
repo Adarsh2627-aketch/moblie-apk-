@@ -30,7 +30,7 @@ class DishPhoto extends StatelessWidget {
             if (progress == null) {
               return child;
             }
-            return _placeholder(colors);
+            return _placeholder(colors, isLoading: true);
           },
           errorBuilder: (context, error, stackTrace) => _placeholder(colors),
         ),
@@ -38,10 +38,27 @@ class DishPhoto extends StatelessWidget {
     );
   }
 
-  Widget _placeholder(ColorScheme colors) => ColoredBox(
+  Widget _placeholder(ColorScheme colors, {bool isLoading = false}) =>
+      ColoredBox(
         color: colors.primaryContainer,
         child: Center(
-          child: Text(dish.emoji, style: const TextStyle(fontSize: 56)),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(dish.emoji, style: const TextStyle(fontSize: 56)),
+              if (isLoading)
+                const SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              else
+                Text(
+                  'Photo unavailable',
+                  style: TextStyle(color: colors.onPrimaryContainer),
+                ),
+            ],
+          ),
         ),
       );
 }
