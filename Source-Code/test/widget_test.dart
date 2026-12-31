@@ -1,3 +1,5 @@
+import 'dart:ui' show Size;
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:regional_dish_explorer/app.dart';
@@ -93,6 +95,20 @@ void main() {
     expect(find.text('Bookmarks'), findsOneWidget);
     expect(find.text('History'), findsOneWidget);
     expect(find.text('Profile'), findsOneWidget);
+  });
+
+  testWidgets('App shell fits a narrow Android viewport', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const RegionalDishExplorerApp());
+    await _signIn(tester);
+
+    expect(find.text('Popular dishes'), findsOneWidget);
+    expect(find.text('Bookmarks'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('Search filters popular dishes by name', (tester) async {

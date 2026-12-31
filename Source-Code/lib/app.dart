@@ -141,9 +141,14 @@ class _RegionalDishExplorerAppState extends State<RegionalDishExplorerApp> {
       themeMode: _themeMode,
       home: _hasSignedIn
           ? Scaffold(
-              body: IndexedStack(
-                index: _selectedIndex,
-                children: destinations,
+              body: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1180),
+                  child: IndexedStack(
+                    index: _selectedIndex,
+                    children: destinations,
+                  ),
+                ),
               ),
               bottomNavigationBar: NavigationBar(
                 selectedIndex: _selectedIndex,
