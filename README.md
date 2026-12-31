@@ -1,4 +1,4 @@
-# <App Name>
+# Regional Dish Explorer
 
 > **Chest No:** `<Chest Number>`  
 > **Platform:** Android (Flutter)  

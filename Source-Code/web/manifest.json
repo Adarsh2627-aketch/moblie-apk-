@@ -1,11 +1,11 @@
 {
-    "name": "rainwater_calculator",
-    "short_name": "rainwater_calculator",
+    "name": "Regional Dish Explorer",
+    "short_name": "Dish Explorer",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Regional Dish Explorer",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

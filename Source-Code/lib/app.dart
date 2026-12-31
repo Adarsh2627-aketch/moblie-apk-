@@ -6,14 +6,15 @@ import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
 import 'theme/app_theme.dart';
 
-class RainWaterApp extends StatefulWidget {
-  const RainWaterApp({super.key});
+class RegionalDishExplorerApp extends StatefulWidget {
+  const RegionalDishExplorerApp({super.key});
 
   @override
-  State<RainWaterApp> createState() => _RainWaterAppState();
+  State<RegionalDishExplorerApp> createState() =>
+      _RegionalDishExplorerAppState();
 }
 
-class _RainWaterAppState extends State<RainWaterApp> {
+class _RegionalDishExplorerAppState extends State<RegionalDishExplorerApp> {
   final ThemeMode _themeMode = ThemeMode.system;
   int _selectedIndex = 0;
 
@@ -27,7 +28,7 @@ class _RainWaterAppState extends State<RainWaterApp> {
     ];
 
     return MaterialApp(
-      title: 'RainWater Calculator',
+      title: 'Regional Dish Explorer',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
