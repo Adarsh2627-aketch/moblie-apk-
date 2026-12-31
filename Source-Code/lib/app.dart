@@ -1,9 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'screens/calculator_screen.dart';
+import 'screens/bookmarks_screen.dart';
 import 'screens/dashboard_screen.dart';
-import 'screens/guide_screen.dart';
-import 'screens/history_screen.dart';
+import 'screens/explore_screen.dart';
+import 'screens/login_screen.dart';
+import 'screens/profile_screen.dart';
 import 'theme/app_theme.dart';
 
 class RegionalDishExplorerApp extends StatefulWidget {
@@ -17,14 +18,17 @@ class RegionalDishExplorerApp extends StatefulWidget {
 class _RegionalDishExplorerAppState extends State<RegionalDishExplorerApp> {
   final ThemeMode _themeMode = ThemeMode.system;
   int _selectedIndex = 0;
+  bool _hasSignedIn = false;
 
   @override
   Widget build(BuildContext context) {
     final destinations = <Widget>[
       const DashboardScreen(),
-      const CalculatorScreen(),
-      const HistoryScreen(),
-      const GuideScreen(),
+      const ExploreScreen(),
+      BookmarksScreen(
+        onExplore: () => setState(() => _selectedIndex = 1),
+      ),
+      const ProfileScreen(),
     ];
 
     return MaterialApp(
@@ -33,19 +37,43 @@ class _RegionalDishExplorerAppState extends State<RegionalDishExplorerApp> {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
-      home: Scaffold(
-        body: IndexedStack(index: _selectedIndex, children: destinations),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _selectedIndex,
-          onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-          destinations: const [
-            NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-            NavigationDestination(icon: Icon(Icons.calculate_outlined), selectedIcon: Icon(Icons.calculate), label: 'Calculate'),
-            NavigationDestination(icon: Icon(Icons.history_outlined), selectedIcon: Icon(Icons.history), label: 'History'),
-            NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'Guide'),
-          ],
-        ),
-      ),
+      home: _hasSignedIn
+          ? Scaffold(
+              body: IndexedStack(
+                index: _selectedIndex,
+                children: destinations,
+              ),
+              bottomNavigationBar: NavigationBar(
+                selectedIndex: _selectedIndex,
+                onDestinationSelected: (index) =>
+                    setState(() => _selectedIndex = index),
+                destinations: const [
+                  NavigationDestination(
+                    icon: Icon(Icons.home_outlined),
+                    selectedIcon: Icon(Icons.home),
+                    label: 'Home',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.explore_outlined),
+                    selectedIcon: Icon(Icons.explore),
+                    label: 'Explore',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.bookmark_border),
+                    selectedIcon: Icon(Icons.bookmark),
+                    label: 'Bookmarks',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.person_outline),
+                    selectedIcon: Icon(Icons.person),
+                    label: 'Profile',
+                  ),
+                ],
+              ),
+            )
+          : LoginScreen(
+              onSignIn: () => setState(() => _hasSignedIn = true),
+            ),
     );
   }
 }
