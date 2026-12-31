@@ -46,12 +46,44 @@ void main() {
     expect(find.text('Home'), findsOneWidget);
   });
 
+  testWidgets('Registration collects user details and opens the app', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const RegionalDishExplorerApp());
+    await tester.tap(find.text('Create an account'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.byKey(const ValueKey('signup-name')),
+      'Asha Patel',
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('signup-email')),
+      'asha@example.com',
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('signup-password')),
+      'explorer123',
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('signup-confirm-password')),
+      'explorer123',
+    );
+    await tester.tap(find.text('Create account'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+    expect(find.text('Asha Patel'), findsOneWidget);
+    expect(find.text('asha@example.com'), findsOneWidget);
+  });
+
   testWidgets('App shell shows dish discovery homepage', (tester) async {
     await tester.pumpWidget(const RegionalDishExplorerApp());
     await _signIn(tester);
     expect(find.text('Find your next\nfavorite flavor.'), findsOneWidget);
     expect(find.text('Popular dishes'), findsOneWidget);
-    expect(find.text('Search dishes, regions...'), findsOneWidget);
+    expect(find.text('Search dishes, countries, cities...'), findsOneWidget);
     expect(find.text('Masala dosa'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Explore'), findsOneWidget);
@@ -64,12 +96,67 @@ void main() {
     await _signIn(tester);
     await tester.enterText(
       find.byType(TextField),
-      'payasam',
+      'misal pav',
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Payasam'), findsOneWidget);
+    expect(find.text('Misal pav'), findsOneWidget);
     expect(find.text('Masala dosa'), findsNothing);
+  });
+
+  testWidgets('Explore search matches destinations and dishes', (tester) async {
+    await tester.pumpWidget(const RegionalDishExplorerApp());
+    await _signIn(tester);
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byType(TextField),
+      'Tokyo',
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Japan'), findsOneWidget);
+    expect(find.text('Edomae sushi'), findsOneWidget);
+  });
+
+  testWidgets('Explore includes all Indian states and union territories', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const RegionalDishExplorerApp());
+    await _signIn(tester);
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('India'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('All (36)'), findsOneWidget);
+    expect(find.text('Union territories (8)'), findsOneWidget);
+    expect(find.text('Andhra Pradesh'), findsOneWidget);
+    await tester.tap(find.text('Union territories (8)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Andaman and Nicobar Islands'), findsOneWidget);
+    await tester.ensureVisible(find.text('Puducherry'));
+    expect(find.text('Puducherry'), findsOneWidget);
+    expect(find.text('Andhra Pradesh'), findsNothing);
+  });
+
+  testWidgets('Destination browsing opens a dish detail screen', (tester) async {
+    await tester.pumpWidget(const RegionalDishExplorerApp());
+    await _signIn(tester);
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('India'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Andhra Pradesh'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Visakhapatnam'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pulihora'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Dish details'), findsOneWidget);
+    expect(find.text('Visakhapatnam, Andhra Pradesh, India'), findsOneWidget);
+    expect(find.text('About this dish'), findsOneWidget);
   });
 
   testWidgets('Bottom navigation opens each destination', (tester) async {
@@ -97,5 +184,20 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Explore regional cuisines'), findsOneWidget);
+  });
+
+  testWidgets('Home dish cards can be saved and removed', (tester) async {
+    await tester.pumpWidget(const RegionalDishExplorerApp());
+    await _signIn(tester);
+    await tester.tap(find.byTooltip('Bookmark dish').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bookmarks'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Your bookmarks'), findsOneWidget);
+    expect(find.text('Hyderabadi biryani'), findsOneWidget);
+    await tester.tap(find.byTooltip('Remove bookmark').first);
+    await tester.pumpAndSettle();
+    expect(find.text('No bookmarks yet'), findsOneWidget);
   });
 }

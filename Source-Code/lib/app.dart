@@ -1,10 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'models/food_dish.dart';
 import 'screens/bookmarks_screen.dart';
 import 'screens/dashboard_screen.dart';
+import 'screens/dish_detail_screen.dart';
 import 'screens/explore_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/signup_screen.dart';
+import 'services/food_catalog.dart';
 import 'theme/app_theme.dart';
 
 class RegionalDishExplorerApp extends StatefulWidget {
@@ -17,21 +21,97 @@ class RegionalDishExplorerApp extends StatefulWidget {
 
 class _RegionalDishExplorerAppState extends State<RegionalDishExplorerApp> {
   final ThemeMode _themeMode = ThemeMode.system;
+  final _navigatorKey = GlobalKey<NavigatorState>();
   int _selectedIndex = 0;
   bool _hasSignedIn = false;
+  bool _showSignup = false;
+  String _userName = 'Food explorer';
+  String _userEmail = '';
+  final Set<String> _bookmarkedDishIds = {};
+
+  List<FoodDish> get _bookmarkedDishes => FoodCatalog.allDishes
+      .where((dish) => _bookmarkedDishIds.contains(dish.id))
+      .toList();
+
+  void _signIn() {
+    setState(() {
+      _showSignup = false;
+      _hasSignedIn = true;
+      _userName = 'Food explorer';
+      _userEmail = '';
+    });
+  }
+
+  void _register(String name, String email) {
+    setState(() {
+      _showSignup = false;
+      _hasSignedIn = true;
+      _userName = name;
+      _userEmail = email;
+    });
+  }
+
+  void _toggleBookmark(FoodDish dish) {
+    setState(() {
+      if (_bookmarkedDishIds.contains(dish.id)) {
+        _bookmarkedDishIds.remove(dish.id);
+      } else {
+        _bookmarkedDishIds.add(dish.id);
+      }
+    });
+  }
+
+  void _openDish(FoodDish dish) {
+    _navigatorKey.currentState!
+        .push(
+          MaterialPageRoute<void>(
+            builder: (context) => DishDetailScreen(
+              dish: dish,
+              isBookmarked: _bookmarkedDishIds.contains(dish.id),
+              onBookmarkTap: () => _toggleBookmark(dish),
+            ),
+          ),
+        )
+        .then((_) {
+          if (mounted) {
+            setState(() {});
+          }
+        });
+  }
 
   @override
   Widget build(BuildContext context) {
     final destinations = <Widget>[
-      const DashboardScreen(),
-      const ExploreScreen(),
-      BookmarksScreen(
+      DashboardScreen(
+        bookmarkedDishIds: _bookmarkedDishIds,
+        onDishTap: _openDish,
+        onBookmarkTap: _toggleBookmark,
         onExplore: () => setState(() => _selectedIndex = 1),
       ),
-      const ProfileScreen(),
+      ExploreScreen(
+        bookmarkedDishIds: _bookmarkedDishIds,
+        onDishTap: _openDish,
+        onBookmarkTap: _toggleBookmark,
+      ),
+      BookmarksScreen(
+        bookmarkedDishes: _bookmarkedDishes,
+        onExplore: () => setState(() => _selectedIndex = 1),
+        onDishTap: _openDish,
+        onBookmarkTap: _toggleBookmark,
+      ),
+      ProfileScreen(
+        name: _userName,
+        email: _userEmail,
+        bookmarkCount: _bookmarkedDishIds.length,
+        onSignOut: () => setState(() {
+          _hasSignedIn = false;
+          _selectedIndex = 0;
+        }),
+      ),
     ];
 
     return MaterialApp(
+      navigatorKey: _navigatorKey,
       title: 'Regional Dish Explorer',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
@@ -71,9 +151,16 @@ class _RegionalDishExplorerAppState extends State<RegionalDishExplorerApp> {
                 ],
               ),
             )
-          : LoginScreen(
-              onSignIn: () => setState(() => _hasSignedIn = true),
-            ),
+          : _showSignup
+              ? SignupScreen(
+                  onRegister: _register,
+                  onBackToLogin: () => setState(() => _showSignup = false),
+                )
+              : LoginScreen(
+                  onSignIn: _signIn,
+                  onCreateAccount: () =>
+                      setState(() => _showSignup = true),
+                ),
     );
   }
 }

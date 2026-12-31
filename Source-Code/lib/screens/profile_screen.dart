@@ -1,7 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+  const ProfileScreen({
+    super.key,
+    required this.name,
+    required this.email,
+    required this.bookmarkCount,
+    required this.onSignOut,
+  });
+
+  final String name;
+  final String email;
+  final int bookmarkCount;
+  final VoidCallback onSignOut;
 
   @override
   Widget build(BuildContext context) {
@@ -40,14 +51,14 @@ class ProfileScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Food explorer',
+                          name,
                           style: textTheme.titleLarge?.copyWith(
                             fontWeight: FontWeight.w800,
                           ),
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Discover a new favorite from every region.',
+                          email.isEmpty ? 'Local demo account' : email,
                           style: textTheme.bodyMedium?.copyWith(
                             color: colors.onSurfaceVariant,
                           ),
@@ -59,15 +70,43 @@ class ProfileScreen extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
           Card(
             color: colors.surface,
             child: ListTile(
-              leading: Icon(Icons.info_outline, color: colors.primary),
-              title: const Text('About Regional Dish Explorer'),
-              subtitle: const Text(
-                'A guide to discovering the flavors and food traditions of India.',
+              leading: Icon(Icons.bookmark_outline, color: colors.primary),
+              title: const Text('Saved dishes'),
+              trailing: Text(
+                '$bookmarkCount',
+                style: textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
               ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Card(
+            color: colors.surface,
+            child: const ListTile(
+              leading: Icon(Icons.info_outline),
+              title: Text('About Regional Dish Explorer'),
+              subtitle: Text(
+                'A guide to discovering food traditions around the world.',
+              ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          OutlinedButton.icon(
+            onPressed: onSignOut,
+            icon: const Icon(Icons.logout),
+            label: const Text('Sign out'),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'Local demo profile — account details are not sent to a server.',
+            textAlign: TextAlign.center,
+            style: textTheme.bodySmall?.copyWith(
+              color: colors.onSurfaceVariant,
             ),
           ),
         ],

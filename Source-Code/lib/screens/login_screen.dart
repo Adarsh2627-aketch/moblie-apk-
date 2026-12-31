@@ -1,9 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key, required this.onSignIn});
+  const LoginScreen({
+    super.key,
+    required this.onSignIn,
+    required this.onCreateAccount,
+  });
 
   final VoidCallback onSignIn;
+  final VoidCallback onCreateAccount;
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -149,6 +154,10 @@ class _LoginScreenState extends State<LoginScreen> {
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: colors.onSurfaceVariant,
                               ),
+                            ),
+                            TextButton(
+                              onPressed: widget.onCreateAccount,
+                              child: const Text('Create an account'),
                             ),
                           ],
                         ),
